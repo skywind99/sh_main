@@ -1,46 +1,53 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────
-   SSam Studio 디자인 토큰 (DESIGN.md와 동일하게 유지)
+   SSam Studio 디자인 토큰 — 벤토 그리드 + 다크 (DESIGN.md와 동일하게 유지)
    ─────────────────────────────────────────────── */
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  /* Brand (Indigo) */
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
+  /* Brand (Indigo → Violet) */
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
   --color-brand-500: #6366f1;
   --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
 
-  /* Surface / Text */
-  --color-canvas: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-line: #e8eaef;
-  --color-ink: #111827;
-  --color-ink-2: #4b5563;
-  --color-ink-3: #9ca3af;
+  /* Surface / Text (dark) */
+  --color-canvas: #0b1120;
+  --color-surface: #111a2e;
+  --color-surface-2: #16213a;
+  --color-surface-3: #1a2745;
+  --color-line: #1f2a44;
+  --color-line-2: #2c3a5a;
+  --color-ink: #f1f5f9;
+  --color-ink-2: #a7b1c6;
+  --color-ink-3: #66728c;
 
   /* Radius */
-  --radius-card: 16px;
+  --radius-card: 18px;
   --radius-control: 10px;
 
   /* Shadow */
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-card-hover: 0 4px 12px rgb(16 24 40 / 0.08), 0 2px 4px rgb(16 24 40 / 0.04);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-card-hover: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 12px 32px rgb(0 0 0 / 0.4);
 }
 
 html {
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
+  color-scheme: dark;
 }
 
 body {
   @apply bg-canvas text-ink font-sans;
+  /* 위쪽에 은은한 빛 번짐 */
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(99 102 241 / 0.16), transparent 60%),
+    radial-gradient(50rem 25rem at 90% -5%, rgb(56 189 248 / 0.1), transparent 60%);
+  background-attachment: fixed;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid var(--color-brand-400);
   outline-offset: 2px;
 }

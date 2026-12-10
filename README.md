@@ -17,7 +17,7 @@ npm run build    # dist/ 생성
   "id": "my-app",
   "name": "새 프로그램",
   "description": "한 줄 설명",
-  "category": "education",
+  "category": "work",
   "url": "https://my-app.vercel.app",
   "icon": "Code",
   "status": "active",
@@ -28,10 +28,11 @@ npm run build    # dist/ 생성
 }
 ```
 
-- `category`: education · class · career · productivity · school · lab
+- `category`: work(업무) · class(수업) · career(진로) · lab(실험실)
 - `status`: planning · developing · testing · active · archived
 - `icon`: `src/lib/icons.ts`에 등록된 Lucide 아이콘 이름
-- `url`이 비어 있으면 카드에 "URL 미등록"으로 표시되고 클릭할 수 없다.
+- `status`가 `active`이고 `url`이 있으면 "도구"에, 아니면 "작업 중인 프로젝트"에 표시된다.
+- `favorite: true`인 도구는 두 칸짜리 큰 타일로 맨 앞에 나온다.
 
 ## 배포 (Vercel)
 1. GitHub에 새 저장소를 만들어 push
@@ -40,6 +41,7 @@ npm run build    # dist/ 생성
 
 ## 단축키
 - `/` 검색창으로 이동
+- `Enter` 검색 결과의 첫 도구 열기
 - `Esc` 검색 초기화
 
 자세한 디자인 규칙은 `DESIGN.md`, 개발 원칙은 `CLAUDE.md`를 참고한다.
