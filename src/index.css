@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   SSam Studio 디자인 토큰 (DESIGN.md와 동일하게 유지)
+   ─────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* Brand (Indigo) */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+
+  /* Surface / Text */
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-line: #e8eaef;
+  --color-ink: #111827;
+  --color-ink-2: #4b5563;
+  --color-ink-3: #9ca3af;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-control: 10px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-card-hover: 0 4px 12px rgb(16 24 40 / 0.08), 0 2px 4px rgb(16 24 40 / 0.04);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
