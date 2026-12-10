@@ -19,6 +19,7 @@ npm run build    # dist/ 생성
   "description": "한 줄 설명",
   "category": "work",
   "url": "https://my-app.vercel.app",
+  "guideUrl": "",
   "icon": "Code",
   "status": "active",
   "favorite": false,
@@ -30,9 +31,14 @@ npm run build    # dist/ 생성
 
 - `category`: work(업무) · class(수업) · career(진로) · lab(실험실)
 - `status`: planning · developing · testing · active · archived
+- `description`: "~할 때"로 끝나는 '이럴 때 쓰세요' 한 줄
+- `guideUrl`(선택): 사용법·설명서 링크. 있으면 카드에 📖 버튼이 생긴다
 - `icon`: `src/lib/icons.ts`에 등록된 Lucide 아이콘 이름
 - `status`가 `active`이고 `url`이 있으면 "도구"에, 아니면 "작업 중인 프로젝트"에 표시된다.
 - `favorite: true`인 도구는 두 칸짜리 큰 타일로 맨 앞에 나온다.
+
+## 소개 문구 · 요청 폼
+`src/data/site.ts`에서 소개 문구, 만든 사람, 요청·오류 제보용 구글 폼 링크(`requestUrl`)를 바꾼다. `requestUrl`이 비어 있으면 제보 버튼은 숨겨진다.
 
 ## 배포 (Vercel)
 1. GitHub에 새 저장소를 만들어 push

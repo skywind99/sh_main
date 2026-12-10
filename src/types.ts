@@ -8,6 +8,7 @@ export interface Program {
   description: string
   category: CategoryId
   url: string // 비어 있으면 "작업 중" 영역에 표시되고 클릭할 수 없다
+  guideUrl?: string // 사용법·설명서 링크 (있으면 카드에 📖 버튼)
   icon: string // src/lib/icons.ts 의 키
   status: ProgramStatus
   favorite: boolean // 기본 즐겨찾기 (사용자가 바꾸면 localStorage에 저장)

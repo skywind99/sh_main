@@ -13,9 +13,10 @@ React 19 · Vite · TypeScript · Tailwind CSS v4 · Lucide · Framer Motion · 
 src/
   data/programs.json    ← 프로그램 목록 (여기만 고치면 대시보드에 반영)
   data/categories.ts    ← 카테고리 · 상태 라벨/색
+  data/site.ts          ← 소개 문구 · 만든 사람 · 요청 폼 링크
   lib/icons.ts          ← 아이콘 이름 → Lucide 컴포넌트
   lib/storage.ts        ← 즐겨찾기 · 최근 사용 (localStorage)
-  components/           ← Header, ProgramCard, StatusBadge
+  components/           ← Header, ProgramCard, StatusBadge, ShareDialog(QR)
   App.tsx               ← 필터 칩·검색, 섹션 구성 (도구 / 작업 중)
   index.css             ← 디자인 토큰(@theme)
 DESIGN.md               ← 디자인 가이드 (UI 수정 전 반드시 확인)

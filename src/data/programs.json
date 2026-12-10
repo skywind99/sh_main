@@ -2,7 +2,7 @@
   {
     "id": "webstu",
     "name": "세특 매트릭스",
-    "description": "학생별 세특 작성 및 평가 관리",
+    "description": "학생별 세특을 쓰고 평가 기록을 한 화면에서 관리할 때",
     "category": "work",
     "url": "https://webstu.vercel.app",
     "icon": "FileSpreadsheet",
@@ -15,7 +15,7 @@
   {
     "id": "pdf-slicer",
     "name": "PDF Slicer",
-    "description": "스캔한 답안지 PDF를 학생별 파일로 분할",
+    "description": "스캔한 답안지 PDF를 학생 번호별 파일로 나눌 때",
     "category": "work",
     "url": "https://pdfslicerweb.vercel.app/",
     "icon": "Scissors",
@@ -28,9 +28,10 @@
   {
     "id": "excel-addin",
     "name": "엑셀 교무 도구",
-    "description": "행 삭제·셀 병합·한글 처리 등 엑셀 반복 작업 자동화 애드인",
+    "description": "빈 행 삭제·셀 병합·한글 정리 같은 엑셀 반복 작업을 버튼 하나로 끝낼 때",
     "category": "work",
     "url": "https://github.com/skywind99/excelcustom",
+    "guideUrl": "https://github.com/skywind99/excelcustom/blob/main/0918/%EC%97%91%EC%85%80_%EC%9D%B4%EB%9F%B4%EB%95%8C%EC%93%B0%EC%84%B8%EC%9A%94_3%EC%9E%A5%EC%9B%B9%ED%88%B0.pdf",
     "icon": "FileSpreadsheet",
     "status": "active",
     "favorite": false,
@@ -41,9 +42,10 @@
   {
     "id": "notion-memo",
     "name": "노션 메모",
-    "description": "단축키로 텍스트를 노션 DB에 바로 저장",
+    "description": "단축키 한 번으로 선택한 글을 노션에 바로 저장할 때 (Windows)",
     "category": "work",
     "url": "https://github.com/skywind99/NotionHotKey-releases/releases",
+    "guideUrl": "https://github.com/skywind99/NotionHotKey-releases#readme",
     "icon": "StickyNote",
     "status": "active",
     "favorite": false,
@@ -54,7 +56,7 @@
   {
     "id": "work-mindmap",
     "name": "업무 마인드맵",
-    "description": "학교 업무를 마인드맵으로 정리",
+    "description": "흩어진 학교 업무를 마인드맵으로 정리할 때",
     "category": "work",
     "url": "",
     "icon": "Network",
@@ -67,7 +69,7 @@
   {
     "id": "msgb-science",
     "name": "과학중점학교 사이트",
-    "description": "미사강변고 과학중점학교 안내 사이트",
+    "description": "미사강변고 과학중점학교 소식과 활동을 살펴볼 때",
     "category": "work",
     "url": "https://msgb-science.vercel.app",
     "icon": "FlaskConical",
@@ -80,7 +82,7 @@
   {
     "id": "python-tutor",
     "name": "파이썬 학습실",
-    "description": "단계별 파이썬 학습과 실습 플랫폼",
+    "description": "학생이 단계별로 파이썬을 배우고 AI 힌트를 받으며 실습할 때",
     "category": "class",
     "url": "https://python-tutor-blue.vercel.app",
     "icon": "Code",
@@ -93,7 +95,7 @@
   {
     "id": "number-dig",
     "name": "Number Dig",
-    "description": "수업용 숫자 탐색 게임",
+    "description": "수업 시간에 숫자로 식을 만들며 겨루는 연산 게임을 할 때",
     "category": "class",
     "url": "https://numdig.vercel.app/",
     "icon": "Pickaxe",
@@ -106,7 +108,7 @@
   {
     "id": "career-world",
     "name": "진로월드",
-    "description": "학생 진로 탐색 활동 플랫폼",
+    "description": "학생이 가상 공간에서 직업을 체험하며 진로를 탐색할 때",
     "category": "career",
     "url": "",
     "icon": "Compass",

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Star } from 'lucide-react'
 import { categoryById } from '../data/categories'
 import { getIcon } from '../lib/icons'
 import type { Program } from '../types'
@@ -43,7 +43,7 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
             <ArrowUpRight className="size-4 shrink-0 text-ink-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
           )}
         </h3>
-        <p className={`mt-1 text-[13px] leading-5 text-ink-2 ${featured ? 'line-clamp-2' : 'truncate'}`}>{program.description}</p>
+        <p className={`mt-1 text-[13px] leading-5 text-ink-2 line-clamp-2`}>{program.description}</p>
         {featured && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {program.tags.slice(0, 4).map((t) => (
@@ -98,6 +98,19 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
       >
         <Star className={`size-4 ${favorite ? 'fill-amber-300 text-amber-300' : ''}`} />
       </button>
+
+      {program.guideUrl && (
+        <a
+          href={program.guideUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${program.name} 사용법 보기`}
+          title="사용법"
+          className="absolute right-3 top-11 grid size-8 place-items-center rounded-lg text-ink-3 transition hover:bg-white/5 hover:text-brand-300 sm:right-4 sm:top-12"
+        >
+          <BookOpen className="size-4" />
+        </a>
+      )}
     </motion.div>
   )
 }

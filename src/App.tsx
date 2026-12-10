@@ -1,10 +1,12 @@
 import { AnimatePresence } from 'framer-motion'
-import { SearchX } from 'lucide-react'
+import { MessageSquarePlus, QrCode, SearchX } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Header } from './components/Header'
+import { ShareDialog } from './components/ShareDialog'
 import { ProgramCard } from './components/ProgramCard'
 import { CATEGORIES, categoryById } from './data/categories'
 import programsJson from './data/programs.json'
+import { SITE } from './data/site'
 import { useFavorites, useRecent } from './lib/storage'
 import type { Filter, Program } from './types'
 
@@ -27,6 +29,7 @@ function matches(p: Program, q: string) {
 export default function App() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
+  const [shareOpen, setShareOpen] = useState(false)
   const { isFavorite, toggle } = useFavorites(DEFAULT_FAVS)
   const { recent, push } = useRecent()
 
@@ -86,9 +89,29 @@ export default function App() {
       <div className="space-y-12">
         <div>
           <h2 className="text-[28px] font-bold tracking-tight">안녕하세요, 쌤 👋</h2>
-          <p className="mt-1 text-[15px] text-ink-2">자주 쓰는 업무·수업 도구를 한곳에서 바로 여세요. ☆을 누르면 크게 고정돼요.</p>
+          <p className="mt-2 max-w-2xl text-[15px] leading-6 text-ink-2">{SITE.intro}</p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setShareOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] bg-brand-500 px-3.5 text-[13px] font-semibold text-white transition hover:bg-brand-400"
+            >
+              <QrCode className="size-4" /> 공유 · QR
+            </button>
+            {SITE.requestUrl && (
+              <a
+                href={SITE.requestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-2 px-3.5 text-[13px] text-ink-2 transition hover:text-ink"
+              >
+                <MessageSquarePlus className="size-4" /> 요청 · 오류 제보
+              </a>
+            )}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2">
             {chips.map((c) => (
               <button
                 key={c.id}
@@ -135,8 +158,17 @@ export default function App() {
       />
       <main className="mx-auto max-w-[1200px] px-4 py-10 sm:px-8">{content}</main>
       <footer className="mx-auto max-w-[1200px] px-4 pb-10 text-[12px] text-ink-3 sm:px-8">
-        SSam Studio · 선생님이 직접 만든 업무·수업 도구 모음
+        SSam Studio · {SITE.maker}가 직접 만든 업무·수업 도구 모음 · ☆을 누르면 자주 쓰는 도구가 크게 고정돼요
+        {SITE.requestUrl && (
+          <>
+            {' · '}
+            <a href={SITE.requestUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink-2">
+              요청·오류 제보
+            </a>
+          </>
+        )}
       </footer>
+      {shareOpen && <ShareDialog onClose={() => setShareOpen(false)} />}
     </div>
   )
 }
