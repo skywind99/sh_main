@@ -35,6 +35,7 @@ npm run build    # dist/ 생성
 - `about`·`features`·`note`(선택): 카드를 눌렀을 때 뜨는 소개 창의 본문·기능 목록·안내 상자. 각 프로그램 GitHub README의 사용자 소개에서 가져온다
 - `guideUrl`(선택): 사용법·설명서 링크. 소개 창에 `사용법` 버튼이 생긴다 (PDF면 `전체 설명서 PDF`)
 - `comics`(선택): 소개 창에 세로로 이어 보여줄 웹툰 이미지 경로. `public/comics/아이디/`에 넣는다
+- `manual`(선택): 소개 창에서 한 장씩 넘겨 보는 사용 설명서 이미지 경로. `public/manuals/아이디/01.jpg`… 순서대로 넣는다 (쪽 많은 설명서용)
   - PDF 웹툰은 `pdftoppm -r 108 -jpeg 웹툰.pdf public/comics/아이디/p`로 쪽마다 JPG로 바꿔서 넣는다 (쪽당 300KB 안팎)
 - `icon`: `src/lib/icons.ts`에 등록된 Lucide 아이콘 이름
 - `status`가 `active`이고 `url`이 있으면 "도구"에, 아니면 "작업 중인 프로젝트"에 표시된다.

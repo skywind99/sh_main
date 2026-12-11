@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Check, Info, Link2, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Info, Link2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { categoryById } from '../data/categories'
 import { getIcon } from '../lib/icons'
@@ -19,17 +19,26 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
   const isGithub = program.url.includes('github.com')
   const guideIsPdf = /\.pdf($|[?#])/i.test(program.guideUrl ?? '')
   const comics = program.comics ?? []
+  const manual = program.manual ?? []
+  const [page, setPage] = useState(0)
+  const [touchX, setTouchX] = useState<number | null>(null)
+  const wide = comics.length > 0 || manual.length > 0
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (!manual.length) return
+      if (e.key === 'ArrowRight') setPage((p) => Math.min(p + 1, manual.length - 1))
+      if (e.key === 'ArrowLeft') setPage((p) => Math.max(p - 1, 0))
+    }
     window.addEventListener('keydown', h)
     document.body.style.overflow = 'hidden'
     return () => {
       window.removeEventListener('keydown', h)
       document.body.style.overflow = ''
     }
-  }, [onClose])
+  }, [onClose, manual.length])
 
   const copyLink = async () => {
     try {
@@ -47,7 +56,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
         aria-modal="true"
         aria-label={`${program.name} 소개`}
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[88dvh] w-full ${comics.length ? 'max-w-2xl' : 'max-w-lg'} overflow-y-auto rounded-t-[var(--radius-card)] border border-line-2 bg-surface p-6 shadow-[var(--shadow-card-hover)] sm:rounded-[var(--radius-card)] sm:p-7`}
+        className={`relative max-h-[88dvh] w-full ${wide ? 'max-w-2xl' : 'max-w-lg'} overflow-y-auto rounded-t-[var(--radius-card)] border border-line-2 bg-surface p-6 shadow-[var(--shadow-card-hover)] sm:rounded-[var(--radius-card)] sm:p-7`}
       >
         <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink light:hover:bg-black/5" aria-label="닫기">
           <X className="size-5" />
@@ -80,6 +89,58 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {manual.length > 0 && (
+          <div className="mt-6">
+            <div className="flex items-baseline justify-between">
+              <h3 className="text-[13px] font-semibold text-ink-3">사용 설명서</h3>
+              <span className="text-[12px] tabular-nums text-ink-3">
+                {page + 1} / {manual.length}
+              </span>
+            </div>
+            <div
+              className="relative mt-2"
+              onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                // 휴대폰: 옆으로 밀어서 넘기기
+                if (touchX === null) return
+                const dx = e.changedTouches[0].clientX - touchX
+                if (dx < -40) setPage((p) => Math.min(p + 1, manual.length - 1))
+                if (dx > 40) setPage((p) => Math.max(p - 1, 0))
+                setTouchX(null)
+              }}
+            >
+              <a href={manual[page]} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line bg-white" aria-label={`설명서 ${page + 1}쪽 크게 보기`}>
+                <img src={manual[page]} alt={`${program.name} 사용 설명서 ${page + 1}쪽`} className="aspect-[3/2] w-full object-contain" />
+              </a>
+              {page > 0 && (
+                <button type="button" onClick={() => setPage(page - 1)} aria-label="이전 쪽" className="absolute left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75">
+                  <ChevronLeft className="size-5" />
+                </button>
+              )}
+              {page < manual.length - 1 && (
+                <button type="button" onClick={() => setPage(page + 1)} aria-label="다음 쪽" className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75">
+                  <ChevronRight className="size-5" />
+                </button>
+              )}
+            </div>
+            {/* 쪽 바로가기 점 */}
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+              {manual.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setPage(i)}
+                  aria-label={`${i + 1}쪽`}
+                  className={`h-1.5 rounded-full transition-all ${i === page ? 'w-5 bg-brand-400' : 'w-1.5 bg-line-2 hover:bg-ink-3'}`}
+                />
+              ))}
+            </div>
+            <p className="mt-2 text-center text-[12px] text-ink-3">◀ ▶ 버튼, 화살표 키, 옆으로 밀기로 넘겨요. 그림을 누르면 크게 볼 수 있어요.</p>
+            {/* 다음 쪽 미리 받아두기 */}
+            {page < manual.length - 1 && <link rel="prefetch" href={manual[page + 1]} />}
           </div>
         )}
 
