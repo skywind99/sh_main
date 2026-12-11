@@ -9,7 +9,8 @@ export interface Program {
   about?: string // 소개 창 본문 (GitHub README의 사용자 소개)
   features?: string[] // 소개 창 '이런 걸 할 수 있어요'
   note?: string // 소개 창 주의·안내 (노란 상자)
-  comics?: string[] // 소개 창 '웹툰으로 보기' 이미지 (public/comics/아이디/)
+  comics?: string[] // 소개 창 '웹툰으로 보기' 이미지, 세로로 이어 보기 (public/comics/아이디/)
+  manual?: string[] // 소개 창 '사용 설명서' 이미지, 한 장씩 넘겨 보기 (public/manuals/아이디/)
   category: CategoryId
   url: string // 비어 있으면 "작업 중" 영역에 표시되고 클릭할 수 없다
   guideUrl?: string // 사용법·설명서 링크 (있으면 카드에 📖 버튼)
