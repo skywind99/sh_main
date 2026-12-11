@@ -33,7 +33,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/?app=${program.id}`)
+      await navigator.clipboard.writeText(`${window.location.origin}/${program.id}`)
       setCopied(true)
     } catch {
       /* 무시 */
