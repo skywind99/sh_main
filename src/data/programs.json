@@ -11,7 +11,7 @@
       "평가 기준에 따른 서술형 채점 (최종 점수는 교사가 확정)",
       "스캔한 종이 답안은 PDF Slicer로 나눠서 연계"
     ],
-    "manual": ["/manuals/webstu/01.jpg", "/manuals/webstu/02.jpg", "/manuals/webstu/03.jpg", "/manuals/webstu/04.jpg", "/manuals/webstu/05.jpg", "/manuals/webstu/06.jpg", "/manuals/webstu/07.jpg", "/manuals/webstu/08.jpg", "/manuals/webstu/09.jpg", "/manuals/webstu/10.jpg", "/manuals/webstu/11.jpg", "/manuals/webstu/12.jpg"],
+    "manual": ["/manuals/webstu/manual-01.png", "/manuals/webstu/manual-02.png", "/manuals/webstu/manual-03.png", "/manuals/webstu/manual-04.png", "/manuals/webstu/manual-05.png", "/manuals/webstu/manual-06.png", "/manuals/webstu/manual-07.png", "/manuals/webstu/manual-08.png", "/manuals/webstu/manual-09.png", "/manuals/webstu/manual-10.png", "/manuals/webstu/manual-11.png", "/manuals/webstu/manual-12.png"],
     "note": "처음 접속하면 \"확인되지 않은 앱\" 화면이 나와요. 고급 → 이동을 누르면 돼요. 계정이 여러 개 로그인된 브라우저라면 크롬 프로필을 나눠 쓰는 게 좋아요.",
     "category": "work",
     "url": "https://webstu.vercel.app",

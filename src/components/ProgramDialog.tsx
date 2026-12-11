@@ -100,8 +100,28 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
                 {page + 1} / {manual.length}
               </span>
             </div>
+            {/* 쪽마다 높이가 달라 넘기기 버튼은 그림 위 줄에 고정 */}
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <button type="button" onClick={() => setPage(page - 1)} disabled={page === 0} aria-label="이전 쪽" className="grid size-9 place-items-center rounded-lg border border-line-2 text-ink-2 transition hover:text-ink disabled:opacity-30">
+                <ChevronLeft className="size-5" />
+              </button>
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {manual.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setPage(i)}
+                    aria-label={`${i + 1}쪽`}
+                    className={`h-1.5 rounded-full transition-all ${i === page ? 'w-5 bg-brand-400' : 'w-1.5 bg-line-2 hover:bg-ink-3'}`}
+                  />
+                ))}
+              </div>
+              <button type="button" onClick={() => setPage(page + 1)} disabled={page === manual.length - 1} aria-label="다음 쪽" className="grid size-9 place-items-center rounded-lg border border-line-2 text-ink-2 transition hover:text-ink disabled:opacity-30">
+                <ChevronRight className="size-5" />
+              </button>
+            </div>
             <div
-              className="relative mt-2"
+              className="relative mt-3"
               onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
               onTouchEnd={(e) => {
                 // 휴대폰: 옆으로 밀어서 넘기기
@@ -113,30 +133,8 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
               }}
             >
               <a href={manual[page]} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line bg-white" aria-label={`설명서 ${page + 1}쪽 크게 보기`}>
-                <img src={manual[page]} alt={`${program.name} 사용 설명서 ${page + 1}쪽`} className="aspect-[3/2] w-full object-contain" />
+                <img src={manual[page]} alt={`${program.name} 사용 설명서 ${page + 1}쪽`} className="h-auto w-full" />
               </a>
-              {page > 0 && (
-                <button type="button" onClick={() => setPage(page - 1)} aria-label="이전 쪽" className="absolute left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75">
-                  <ChevronLeft className="size-5" />
-                </button>
-              )}
-              {page < manual.length - 1 && (
-                <button type="button" onClick={() => setPage(page + 1)} aria-label="다음 쪽" className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75">
-                  <ChevronRight className="size-5" />
-                </button>
-              )}
-            </div>
-            {/* 쪽 바로가기 점 */}
-            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-              {manual.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setPage(i)}
-                  aria-label={`${i + 1}쪽`}
-                  className={`h-1.5 rounded-full transition-all ${i === page ? 'w-5 bg-brand-400' : 'w-1.5 bg-line-2 hover:bg-ink-3'}`}
-                />
-              ))}
             </div>
             <p className="mt-2 text-center text-[12px] text-ink-3">◀ ▶ 버튼, 화살표 키, 옆으로 밀기로 넘겨요. 그림을 누르면 크게 볼 수 있어요.</p>
             {/* 다음 쪽 미리 받아두기 */}
