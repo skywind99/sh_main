@@ -46,25 +46,26 @@
     "id": "excel-addin",
     "name": "엑셀 교무 도구",
     "description": "빈 행 삭제·셀 병합·한글 정리 같은 엑셀 반복 작업을 버튼 하나로 끝낼 때",
-    "about": "생활기록부 작성, 데이터 정리, 셀 병합처럼 반복되는 엑셀 교무 작업을 리본 메뉴 버튼으로 처리하는 엑셀 추가 기능이에요.",
+    "about": "생활기록부 작성, 데이터 정리, 셀 병합, 자리배치처럼 반복되는 엑셀 교무 작업을 리본 메뉴 버튼으로 처리하는 엑셀 추가 기능이에요. (v1.1)",
     "features": [
-      "빈 셀이 있는 행 한 번에 삭제, 마지막 삭제 복원",
+      "빈 셀이 있는 행 한 번에 삭제, 마지막 삭제 되돌리기",
       "빈 셀·같은 값을 가로·세로로 병합",
       "은/는·이/가 같은 조사 자동 연결, 생기부 바이트 수 계산",
-      "\"3+5원\"처럼 문자열 속 수식 계산, 중복 없는 랜덤 숫자",
-      "같은 이름·중복 값 찾아 강조"
+      "\"3+5원\"처럼 문자열 속 수식 계산, 수식을 결과값으로 바꾸기",
+      "학생 명단으로 자리배치표 만들기 (랜덤 배치·좌우 반전)",
+      "정답과 비교해 틀린 칸에 빨간 동그라미 표시, 중복 값 강조"
     ],
-    "note": "Windows용 엑셀에서 설치해서 써요. 설치 방법은 사용법을 참고하세요.",
+    "note": "Windows 엑셀용이에요. 내려받은 vbacode.xlam은 반드시 C:\\excel\\ 폴더에 두고, 파일 속성에서 \"차단 해제\"를 체크해야 매크로가 실행돼요. 리본을 가져오면 기존 리본 설정이 바뀌니 먼저 백업하세요.",
     "comics": ["/comics/excel-addin/p-1.jpg", "/comics/excel-addin/p-2.jpg", "/comics/excel-addin/p-3.jpg"],
     "category": "work",
-    "url": "https://github.com/skywind99/excelcustom",
+    "url": "https://github.com/skywind99/excelcustom/releases/latest",
     "guideUrl": "https://github.com/skywind99/excelcustom/blob/main/0918/%EB%AF%BC%EB%8C%80%EB%A6%AC_%EC%9B%B9%ED%88%B0%EC%84%A4%EB%AA%85%EC%84%9C_v2_%EA%B8%B0%EB%8A%A5%EB%B3%84%EB%AC%B6%EC%9D%8C.pdf",
     "icon": "FileSpreadsheet",
     "status": "active",
     "favorite": false,
     "tags": ["엑셀", "VBA", "자동화"],
     "createdAt": "2026-12-10",
-    "updatedAt": "2026-12-10"
+    "updatedAt": "2026-12-11"
   },
   {
     "id": "notion-memo",

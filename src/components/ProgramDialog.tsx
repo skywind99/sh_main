@@ -122,7 +122,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
               onClick={onLaunch}
               className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-brand-500 px-4 text-[15px] font-semibold text-white transition hover:bg-brand-400"
             >
-              {isGithub ? '내려받기 페이지 열기' : '실행하기'}
+              {isGithub ? '내려받기' : '실행하기'}
               <ArrowUpRight className="size-4" />
             </a>
           ) : (
