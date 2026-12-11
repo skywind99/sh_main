@@ -31,19 +31,19 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [shareOpen, setShareOpen] = useState(false)
-  // ?app=아이디 로 들어오면 그 프로그램 소개 창을 바로 연다 (소개 링크 공유용)
+  // 주소가 /아이디 (예: sh.re.kr/pdf-slicer) 또는 ?app=아이디 면 그 소개 창을 바로 연다
   const [selected, setSelected] = useState<Program | null>(() => {
-    const id = new URLSearchParams(window.location.search).get('app')
-    return (id && byId.get(id)) || null
+    const id = window.location.pathname.slice(1) || new URLSearchParams(window.location.search).get('app')
+    return (id && byId.get(decodeURIComponent(id))) || null
   })
 
   const select = (p: Program) => {
     setSelected(p)
-    window.history.replaceState(null, '', `?app=${p.id}`)
+    window.history.replaceState(null, '', `/${p.id}`)
   }
   const closeDialog = useCallback(() => {
     setSelected(null)
-    window.history.replaceState(null, '', window.location.pathname)
+    window.history.replaceState(null, '', '/')
   }, [])
   const { isFavorite, toggle } = useFavorites(DEFAULT_FAVS)
   const { recent, push } = useRecent()

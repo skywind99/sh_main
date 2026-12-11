@@ -51,7 +51,7 @@ npm run build    # dist/ 생성
 ## 단축키
 - `/` 검색창으로 이동
 - `Enter` 검색 결과의 첫 도구 바로 실행
-- `?app=아이디` 주소로 들어오면 그 도구의 소개 창이 열린다
+- `주소/아이디`(예: `sh.re.kr/pdf-slicer`)로 들어오면 그 도구의 소개 창이 열린다 (`?app=아이디`도 동작). `vercel.json`이 모든 경로를 index.html로 보낸다
 - `Esc` 검색 초기화
 
 자세한 디자인 규칙은 `DESIGN.md`, 개발 원칙은 `CLAUDE.md`를 참고한다.
