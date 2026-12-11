@@ -31,7 +31,7 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [shareOpen, setShareOpen] = useState(false)
-  // 주소가 /아이디 (예: sh.re.kr/pdf-slicer) 또는 ?app=아이디 면 그 소개 창을 바로 연다
+  // 주소가 /아이디 (예: app.sh.re.kr/pdf-slicer) 또는 ?app=아이디 면 그 소개 창을 바로 연다
   const [selected, setSelected] = useState<Program | null>(() => {
     const id = window.location.pathname.slice(1) || new URLSearchParams(window.location.search).get('app')
     return (id && byId.get(decodeURIComponent(id))) || null
