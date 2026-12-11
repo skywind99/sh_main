@@ -101,6 +101,28 @@
     "updatedAt": "2026-12-10"
   },
   {
+    "id": "msgb-printer",
+    "name": "미사강변고 프린터 설치",
+    "description": "우리 부서 프린터를 PC에 한 번에 설치할 때",
+    "about": "부서를 고르고 설치 프로그램을 받아 실행하면, 그 부서 프린터의 포트·드라이버·프린터 추가까지 자동으로 끝나요. 프린터 IP나 드라이버를 몰라도 돼요.",
+    "features": [
+      "부서 이름 검색 또는 목록에서 선택",
+      "부서에 설치될 프린터 목록 미리 확인",
+      "드라이버 자동 선택: 설치된 것 → 동봉된 제조사 드라이버 → Windows 기본 드라이버",
+      "같은 프린터가 이미 있으면 포트·드라이버만 다시 맞춤 (여러 번 실행해도 안전)"
+    ],
+    "note": "Windows 11 64비트 학교 PC용이에요. \"Windows의 PC 보호\" 창이 뜨면 추가 정보 → 실행을 누르세요. 프린터가 꺼져 있어도 설치는 되고, 인쇄는 학교 안에서만 돼요.",
+    "category": "work",
+    "url": "https://msgbprinter.vercel.app",
+    "guideUrl": "https://github.com/skywind99/msgb_printer#readme",
+    "icon": "Printer",
+    "status": "active",
+    "favorite": false,
+    "tags": ["프린터", "설치", "부서"],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
     "id": "msgb-science",
     "name": "과학중점학교 사이트",
     "description": "미사강변고 과학중점학교 소식과 활동을 살펴볼 때",
