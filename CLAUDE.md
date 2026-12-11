@@ -16,7 +16,7 @@ src/
   data/site.ts          ← 소개 문구 · 만든 사람 · 요청 폼 링크
   lib/icons.ts          ← 아이콘 이름 → Lucide 컴포넌트
   lib/storage.ts        ← 즐겨찾기 · 최근 사용 (localStorage)
-  components/           ← Header, ProgramCard, StatusBadge, ShareDialog(QR)
+  components/           ← Header, ProgramCard, ProgramDialog(소개 창), StatusBadge, ShareDialog(QR)
   App.tsx               ← 필터 칩·검색, 섹션 구성 (도구 / 작업 중)
   index.css             ← 디자인 토큰(@theme)
 DESIGN.md               ← 디자인 가이드 (UI 수정 전 반드시 확인)

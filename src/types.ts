@@ -5,7 +5,10 @@ export type CategoryId = 'work' | 'class' | 'career' | 'lab'
 export interface Program {
   id: string
   name: string
-  description: string
+  description: string // 카드에 보이는 '~할 때' 한 줄
+  about?: string // 소개 창 본문 (GitHub README의 사용자 소개)
+  features?: string[] // 소개 창 '이런 걸 할 수 있어요'
+  note?: string // 소개 창 주의·안내 (노란 상자)
   category: CategoryId
   url: string // 비어 있으면 "작업 중" 영역에 표시되고 클릭할 수 없다
   guideUrl?: string // 사용법·설명서 링크 (있으면 카드에 📖 버튼)

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, BookOpen, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { categoryById } from '../data/categories'
 import { getIcon } from '../lib/icons'
 import type { Program } from '../types'
@@ -10,10 +10,10 @@ interface Props {
   favorite: boolean
   featured?: boolean // 즐겨찾기: 두 칸짜리 큰 타일
   onToggleFavorite: () => void
-  onOpen: () => void
+  onSelect: () => void // 소개 창 열기
 }
 
-export function ProgramCard({ program, favorite, featured = false, onToggleFavorite, onOpen }: Props) {
+export function ProgramCard({ program, favorite, featured = false, onToggleFavorite, onSelect }: Props) {
   const Icon = getIcon(program.icon)
   const cat = categoryById(program.category)
   const hasUrl = program.url.trim() !== ''
@@ -39,9 +39,6 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
       <div className="mt-auto pt-5">
         <h3 className={`flex items-center gap-1 font-semibold text-ink ${featured ? 'text-[19px]' : 'text-[15px]'}`}>
           <span className="truncate">{program.name}</span>
-          {hasUrl && (
-            <ArrowUpRight className="size-4 shrink-0 text-ink-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
-          )}
         </h3>
         <p className={`mt-1 text-[13px] leading-5 text-ink-2 line-clamp-2`}>{program.description}</p>
         {featured && (
@@ -63,14 +60,10 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
     : 'border border-line bg-surface shadow-[var(--shadow-card)]'
   const hover = 'hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] ' + (featured ? 'hover:bg-surface-3' : 'hover:border-line-2 hover:bg-surface-2')
 
-  const inner = hasUrl ? (
-    <a href={program.url} target="_blank" rel="noopener noreferrer" onClick={onOpen} className={`${base} ${skin} ${hover}`}>
+  const inner = (
+    <button type="button" onClick={onSelect} className={`${base} w-full ${skin} ${hover} ${hasUrl && program.status === 'active' ? '' : 'opacity-70'}`}>
       {body}
-    </a>
-  ) : (
-    <div className={`${base} ${skin} opacity-70`} aria-disabled>
-      {body}
-    </div>
+    </button>
   )
 
   return (
@@ -99,18 +92,6 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
         <Star className={`size-4 ${favorite ? 'fill-amber-300 text-amber-300' : ''}`} />
       </button>
 
-      {program.guideUrl && (
-        <a
-          href={program.guideUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${program.name} 사용법 보기`}
-          title="사용법"
-          className="absolute right-3 top-11 grid size-8 place-items-center rounded-lg text-ink-3 transition hover:bg-white/5 hover:text-brand-300 sm:right-4 sm:top-12"
-        >
-          <BookOpen className="size-4" />
-        </a>
-      )}
     </motion.div>
   )
 }

@@ -32,7 +32,8 @@ npm run build    # dist/ 생성
 - `category`: work(업무) · class(수업) · career(진로) · lab(실험실)
 - `status`: planning · developing · testing · active · archived
 - `description`: "~할 때"로 끝나는 '이럴 때 쓰세요' 한 줄
-- `guideUrl`(선택): 사용법·설명서 링크. 있으면 카드에 📖 버튼이 생긴다
+- `about`·`features`·`note`(선택): 카드를 눌렀을 때 뜨는 소개 창의 본문·기능 목록·안내 상자. 각 프로그램 GitHub README의 사용자 소개에서 가져온다
+- `guideUrl`(선택): 사용법·설명서 링크. 소개 창에 `사용법` 버튼이 생긴다
 - `icon`: `src/lib/icons.ts`에 등록된 Lucide 아이콘 이름
 - `status`가 `active`이고 `url`이 있으면 "도구"에, 아니면 "작업 중인 프로젝트"에 표시된다.
 - `favorite: true`인 도구는 두 칸짜리 큰 타일로 맨 앞에 나온다.
@@ -47,7 +48,8 @@ npm run build    # dist/ 생성
 
 ## 단축키
 - `/` 검색창으로 이동
-- `Enter` 검색 결과의 첫 도구 열기
+- `Enter` 검색 결과의 첫 도구 바로 실행
+- `?app=아이디` 주소로 들어오면 그 도구의 소개 창이 열린다
 - `Esc` 검색 초기화
 
 자세한 디자인 규칙은 `DESIGN.md`, 개발 원칙은 `CLAUDE.md`를 참고한다.

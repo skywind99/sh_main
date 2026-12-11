@@ -1,7 +1,8 @@
 import { AnimatePresence } from 'framer-motion'
 import { MessageSquarePlus, QrCode, SearchX } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { Header } from './components/Header'
+import { ProgramDialog } from './components/ProgramDialog'
 import { ShareDialog } from './components/ShareDialog'
 import { ProgramCard } from './components/ProgramCard'
 import { CATEGORIES, categoryById } from './data/categories'
@@ -30,6 +31,20 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [shareOpen, setShareOpen] = useState(false)
+  // ?app=아이디 로 들어오면 그 프로그램 소개 창을 바로 연다 (소개 링크 공유용)
+  const [selected, setSelected] = useState<Program | null>(() => {
+    const id = new URLSearchParams(window.location.search).get('app')
+    return (id && byId.get(id)) || null
+  })
+
+  const select = (p: Program) => {
+    setSelected(p)
+    window.history.replaceState(null, '', `?app=${p.id}`)
+  }
+  const closeDialog = useCallback(() => {
+    setSelected(null)
+    window.history.replaceState(null, '', window.location.pathname)
+  }, [])
   const { isFavorite, toggle } = useFavorites(DEFAULT_FAVS)
   const { recent, push } = useRecent()
 
@@ -48,7 +63,7 @@ export default function App() {
       featured={featured}
       favorite={isFavorite(p.id)}
       onToggleFavorite={() => toggle(p.id)}
-      onOpen={() => push(p.id)}
+      onSelect={() => select(p)}
     />
   )
 
@@ -168,6 +183,7 @@ export default function App() {
           </>
         )}
       </footer>
+      {selected && <ProgramDialog program={selected} onClose={closeDialog} onLaunch={() => push(selected.id)} />}
       {shareOpen && <ShareDialog onClose={() => setShareOpen(false)} />}
     </div>
   )
