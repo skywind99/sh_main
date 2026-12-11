@@ -13,10 +13,11 @@ React 19 · Vite · TypeScript · Tailwind CSS v4 · Lucide · Framer Motion · 
 src/
   data/programs.json    ← 프로그램 목록 (여기만 고치면 대시보드에 반영)
   data/categories.ts    ← 카테고리 · 상태 라벨/색
+  data/site.ts          ← 소개 문구 · 만든 사람 · 요청 폼 링크
   lib/icons.ts          ← 아이콘 이름 → Lucide 컴포넌트
   lib/storage.ts        ← 즐겨찾기 · 최근 사용 (localStorage)
-  components/           ← Sidebar, Header, ProgramCard, StatusBadge
-  App.tsx               ← 화면 전환(view 상태), 섹션 구성
+  components/           ← Header, ProgramCard, ProgramDialog(소개 창), StatusBadge, ShareDialog(QR)
+  App.tsx               ← 필터 칩·검색, 섹션 구성 (도구 / 작업 중)
   index.css             ← 디자인 토큰(@theme)
 DESIGN.md               ← 디자인 가이드 (UI 수정 전 반드시 확인)
 ```
@@ -24,7 +25,7 @@ DESIGN.md               ← 디자인 가이드 (UI 수정 전 반드시 확인)
 ## 4. 개발 원칙
 - 데이터(JSON)와 UI를 분리한다. 프로그램 추가 시 컴포넌트 코드를 수정하지 않는다.
 - 색, 크기, 간격은 DESIGN.md와 `@theme` 토큰을 따른다. 임의의 HEX 값을 쓰지 않는다.
-- 반응형(모바일 1열 ~ 대형 4열)을 유지한다.
+- 반응형(모바일 2열 ~ 데스크톱 4열, 즐겨찾기는 2칸)을 유지한다.
 - 수정은 필요한 부분만 고친다. 전체 구조를 임의로 재작성하지 않는다.
 
 ## 5. 진행 단계

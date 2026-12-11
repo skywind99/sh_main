@@ -7,6 +7,16 @@
     <meta name="description" content="SSam Studio — 내가 만든 도구들을 한곳에서" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <title>SSam Studio</title>
+    <script>
+      // 깜빡임 없이 처음부터 테마 적용: 저장한 선택 → 없으면 기기 설정
+      try {
+        var t = localStorage.getItem('ssam:theme')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
