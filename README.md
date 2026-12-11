@@ -42,7 +42,7 @@ npm run build    # dist/ 생성
 - `favorite: true`인 도구는 두 칸짜리 큰 타일로 맨 앞에 나온다.
 
 ## 소개 문구 · 요청 폼
-`src/data/site.ts`에서 소개 문구, 만든 사람, 요청·오류 제보용 구글 폼 링크(`requestUrl`)를 바꾼다. `requestUrl`이 비어 있으면 제보 버튼은 숨겨진다.
+`src/data/site.ts`에서 사이트 대표 주소(`url`, QR·소개 링크에 쓰임), 소개 문구, 만든 사람, 요청·오류 제보용 구글 폼 링크(`requestUrl`)를 바꾼다. `requestUrl`이 비어 있으면 제보 버튼은 숨겨진다.
 
 ## 배포 (Vercel)
 1. GitHub에 새 저장소를 만들어 push

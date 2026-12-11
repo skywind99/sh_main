@@ -1,6 +1,7 @@
 import { ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Info, Link2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { categoryById } from '../data/categories'
+import { SITE } from '../data/site'
 import { getIcon } from '../lib/icons'
 import type { Program } from '../types'
 import { StatusBadge } from './StatusBadge'
@@ -42,7 +43,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/${program.id}`)
+      await navigator.clipboard.writeText(`${SITE.url}/${program.id}`)
       setCopied(true)
     } catch {
       /* 무시 */

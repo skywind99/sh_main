@@ -1,6 +1,7 @@
 import qrcode from 'qrcode-generator'
 import { Check, Copy, Share2, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { SITE } from '../data/site'
 
 interface Props {
   onClose: () => void
@@ -9,7 +10,7 @@ interface Props {
 // 사이트 주소를 QR · 링크 복사 · 기기 공유로 나눈다 (교무회의 화면, 메신저용)
 // 열 때마다 새로 마운트되므로 '복사됨' 상태가 자동으로 초기화된다
 export function ShareDialog({ onClose }: Props) {
-  const url = typeof window === 'undefined' ? '' : window.location.origin + '/'
+  const url = SITE.url + '/'
   const [copied, setCopied] = useState(false)
 
   const qr = useMemo(() => {
