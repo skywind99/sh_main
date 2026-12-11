@@ -43,7 +43,7 @@ export function ShareDialog({ onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-xs rounded-[var(--radius-card)] border border-line-2 bg-surface p-6 text-center shadow-[var(--shadow-card-hover)]"
       >
-        <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink" aria-label="닫기">
+        <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink light:hover:bg-black/5" aria-label="닫기">
           <X className="size-4" />
         </button>
         <h2 className="text-[17px] font-semibold">SSam Studio 공유</h2>

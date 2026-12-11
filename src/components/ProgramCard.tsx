@@ -56,9 +56,9 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
 
   const base = `group relative flex h-full flex-col rounded-[var(--radius-card)] text-left transition ${featured ? 'min-h-[184px] p-6' : 'min-h-[140px] p-4 sm:p-5'}`
   const skin = featured
-    ? 'bg-surface-2 shadow-[var(--shadow-card)]'
+    ? 'bg-surface-2 light:bg-surface shadow-[var(--shadow-card)]'
     : 'border border-line bg-surface shadow-[var(--shadow-card)]'
-  const hover = 'hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] ' + (featured ? 'hover:bg-surface-3' : 'hover:border-line-2 hover:bg-surface-2')
+  const hover = 'hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] ' + (featured ? 'hover:bg-surface-3 light:hover:bg-surface-2' : 'hover:border-line-2 hover:bg-surface-2')
 
   const inner = (
     <button type="button" onClick={onSelect} className={`${base} w-full ${skin} ${hover} ${hasUrl && program.status === 'active' ? '' : 'opacity-70'}`}>
@@ -87,9 +87,9 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
         type="button"
         onClick={onToggleFavorite}
         aria-label={favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
-        className="absolute right-3 top-3 grid size-8 sm:right-4 sm:top-4 place-items-center rounded-lg text-ink-3 transition hover:bg-white/5 hover:text-amber-300"
+        className="absolute right-3 top-3 grid size-8 sm:right-4 sm:top-4 place-items-center rounded-lg text-ink-3 transition hover:bg-white/5 hover:text-amber-300 light:hover:bg-black/5 light:hover:text-amber-500"
       >
-        <Star className={`size-4 ${favorite ? 'fill-amber-300 text-amber-300' : ''}`} />
+        <Star className={`size-4 ${favorite ? 'fill-amber-300 text-amber-300 light:fill-amber-400 light:text-amber-400' : ''}`} />
       </button>
 
     </motion.div>

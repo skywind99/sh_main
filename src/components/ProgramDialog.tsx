@@ -49,7 +49,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
         onClick={(e) => e.stopPropagation()}
         className={`relative max-h-[88dvh] w-full ${comics.length ? 'max-w-2xl' : 'max-w-lg'} overflow-y-auto rounded-t-[var(--radius-card)] border border-line-2 bg-surface p-6 shadow-[var(--shadow-card-hover)] sm:rounded-[var(--radius-card)] sm:p-7`}
       >
-        <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink" aria-label="닫기">
+        <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink light:hover:bg-black/5" aria-label="닫기">
           <X className="size-5" />
         </button>
 
@@ -75,7 +75,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
             <ul className="mt-2 space-y-1.5">
               {program.features.map((f) => (
                 <li key={f} className="flex gap-2 text-[14px] leading-6 text-ink-2">
-                  <Check className="mt-1 size-4 shrink-0 text-brand-300" />
+                  <Check className="mt-1 size-4 shrink-0 text-brand-300 light:text-brand-500" />
                   {f}
                 </li>
               ))}
@@ -98,7 +98,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
         )}
 
         {program.note && (
-          <div className="mt-5 flex gap-2 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[13px] leading-5 text-amber-200">
+          <div className="mt-5 flex gap-2 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[13px] leading-5 text-amber-200 light:border-amber-300 light:bg-amber-50 light:text-amber-900">
             <Info className="mt-0.5 size-4 shrink-0" />
             {program.note}
           </div>

@@ -1,5 +1,5 @@
-import { Search, X } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { Moon, Search, Sun, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   query: string
@@ -8,8 +8,23 @@ interface Props {
   onHome: () => void
 }
 
+type Theme = 'dark' | 'light'
+
 export function Header({ query, onQuery, onSubmit, onHome }: Props) {
   const ref = useRef<HTMLInputElement>(null)
+  // index.html의 스크립트가 처음 테마를 정해 둔다 (저장값 → 기기 설정)
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'))
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem('ssam:theme', next)
+    } catch {
+      /* 저장 못 해도 이번 화면에는 적용됨 */
+    }
+    setTheme(next)
+  }
 
   // "/" 키로 검색창 포커스, Esc로 초기화
   useEffect(() => {
@@ -61,6 +76,16 @@ export function Header({ query, onQuery, onSubmit, onHome }: Props) {
             <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-line-2 px-1.5 text-[11px] text-ink-3 sm:block">/</kbd>
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? '화이트 모드로 바꾸기' : '다크 모드로 바꾸기'}
+          title={theme === 'dark' ? '화이트 모드' : '다크 모드'}
+          className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-control)] border border-line bg-surface/80 text-ink-2 transition hover:border-line-2 hover:text-ink"
+        >
+          {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+        </button>
       </div>
     </header>
   )
