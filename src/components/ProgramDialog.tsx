@@ -17,6 +17,8 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
   const cat = categoryById(program.category)
   const hasUrl = program.url.trim() !== ''
   const isGithub = program.url.includes('github.com')
+  const guideIsPdf = /\.pdf($|[?#])/i.test(program.guideUrl ?? '')
+  const comics = program.comics ?? []
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
         aria-modal="true"
         aria-label={`${program.name} 소개`}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-t-[var(--radius-card)] border border-line-2 bg-surface p-6 shadow-[var(--shadow-card-hover)] sm:rounded-[var(--radius-card)] sm:p-7"
+        className={`relative max-h-[88dvh] w-full ${comics.length ? 'max-w-2xl' : 'max-w-lg'} overflow-y-auto rounded-t-[var(--radius-card)] border border-line-2 bg-surface p-6 shadow-[var(--shadow-card-hover)] sm:rounded-[var(--radius-card)] sm:p-7`}
       >
         <button type="button" onClick={onClose} className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-white/5 hover:text-ink" aria-label="닫기">
           <X className="size-5" />
@@ -81,6 +83,20 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
           </div>
         )}
 
+        {comics.length > 0 && (
+          <div className="mt-6">
+            <h3 className="text-[13px] font-semibold text-ink-3">웹툰으로 보기</h3>
+            <div className="mt-2 space-y-2">
+              {comics.map((src, i) => (
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line" aria-label={`웹툰 ${i + 1}쪽 크게 보기`}>
+                  <img src={src} alt={`${program.name} 웹툰 ${i + 1}쪽`} loading="lazy" className="w-full" />
+                </a>
+              ))}
+            </div>
+            <p className="mt-2 text-[12px] text-ink-3">그림을 누르면 크게 볼 수 있어요.</p>
+          </div>
+        )}
+
         {program.note && (
           <div className="mt-5 flex gap-2 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[13px] leading-5 text-amber-200">
             <Info className="mt-0.5 size-4 shrink-0" />
@@ -96,7 +112,8 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        {/* 버튼은 내용이 길어도 아래에 붙어 있게 */}
+        <div className="sticky -bottom-6 -mx-6 mt-6 flex flex-wrap gap-2 border-t border-line bg-surface px-6 py-4 sm:-bottom-7 sm:-mx-7 sm:px-7">
           {hasUrl ? (
             <a
               href={program.url}
@@ -120,7 +137,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-2 px-4 text-[14px] text-ink-2 transition hover:text-ink"
             >
-              <BookOpen className="size-4" /> 사용법
+              <BookOpen className="size-4" /> {guideIsPdf ? '전체 설명서 PDF' : '사용법'}
             </a>
           )}
           <button
