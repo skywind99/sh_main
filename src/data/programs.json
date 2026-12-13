@@ -205,12 +205,13 @@
     "description": "학생이 가상 공간에서 직업을 체험하며 진로를 탐색할 때",
     "about": "고등학생이 검사로 자신을 알고, 직업 방에서 일을 체험하고, 선생님과의 상담으로 이어지는 진로교육 웹 프로그램이에요.",
     "category": "career",
-    "url": "",
+    "url": "https://ieum-career.vercel.app",
     "icon": "Compass",
     "status": "developing",
     "favorite": false,
     "tags": ["진로", "탐색"],
     "createdAt": "2026-12-10",
-    "updatedAt": "2026-12-10"
+    "updatedAt": "2026-12-13",
+    "note": "들어갈 때 비밀번호가 필요해요. 수업하는 선생님이 학생들에게 알려 주세요."
   }
 ]
