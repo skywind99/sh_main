@@ -79,6 +79,13 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
         <p className="mt-5 text-[15px] font-medium text-ink">{program.description}</p>
         {program.about && <p className="mt-2 text-[14px] leading-6 text-ink-2">{program.about}</p>}
 
+        {program.notice && (
+          <div className="mt-5 flex gap-2 rounded-xl border border-brand-400/30 bg-brand-500/10 p-3 text-[13px] leading-5 text-brand-300 light:border-brand-300 light:bg-brand-500/5 light:text-brand-600">
+            <Info className="mt-0.5 size-4 shrink-0" />
+            {program.notice}
+          </div>
+        )}
+
         {program.features && program.features.length > 0 && (
           <div className="mt-5">
             <h3 className="text-[13px] font-semibold text-ink-3">이런 걸 할 수 있어요</h3>

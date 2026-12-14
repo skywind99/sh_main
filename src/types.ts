@@ -7,6 +7,7 @@ export interface Program {
   name: string
   description: string // 카드에 보이는 '~할 때' 한 줄
   about?: string // 소개 창 본문 (GitHub README의 사용자 소개)
+  notice?: string // 소개 창 '이런 걸 할 수 있어요' 위에 보이는 준비 안내 (파란 상자)
   features?: string[] // 소개 창 '이런 걸 할 수 있어요'
   note?: string // 소개 창 주의·안내 (노란 상자)
   comics?: string[] // 소개 창 '웹툰으로 보기' 이미지, 세로로 이어 보기 (public/comics/아이디/)
