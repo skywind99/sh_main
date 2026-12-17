@@ -32,6 +32,7 @@ npm run build    # dist/ 생성
 - `category`: work(업무) · class(수업) · career(진로) · lab(실험실)
 - `status`: planning · developing · testing · active · archived
 - `description`: "~할 때"로 끝나는 '이럴 때 쓰세요' 한 줄
+- `credit`(선택): 다른 사람이 만든 도구의 출처(예: `원작자: ○○중 ○○○`). 카드와 소개 창에 함께 표시
 - `notice`(선택): 소개 창 '이런 걸 할 수 있어요' 위에 보이는 준비 안내(파란 상자)
 - `about`·`features`·`note`(선택): 카드를 눌렀을 때 뜨는 소개 창의 본문·기능 목록·안내 상자. 각 프로그램 GitHub README의 사용자 소개에서 가져온다
 - `guideUrl`(선택): 사용법·설명서 링크. 소개 창에 `사용법` 버튼이 생긴다 (PDF면 `전체 설명서 PDF`)

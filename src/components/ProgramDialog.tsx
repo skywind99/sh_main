@@ -73,6 +73,7 @@ export function ProgramDialog({ program, onClose, onLaunch }: Props) {
               {cat?.name}
               <StatusBadge status={program.status} />
             </div>
+            {program.credit && <p className="mt-1.5 text-[13px] font-medium text-ink-2">{program.credit}</p>}
           </div>
         </div>
 

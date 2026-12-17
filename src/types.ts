@@ -5,6 +5,7 @@ export type CategoryId = 'work' | 'class' | 'career' | 'lab'
 export interface Program {
   id: string
   name: string
+  credit?: string // 다른 사람이 만든 도구의 출처 (예: '원작자: ○○중 ○○○'). 카드와 소개 창에 표시
   description: string // 카드에 보이는 '~할 때' 한 줄
   about?: string // 소개 창 본문 (GitHub README의 사용자 소개)
   notice?: string // 소개 창 '이런 걸 할 수 있어요' 위에 보이는 준비 안내 (파란 상자)
