@@ -41,6 +41,7 @@ export function ProgramCard({ program, favorite, featured = false, onToggleFavor
           <span className="truncate">{program.name}</span>
         </h3>
         <p className={`mt-1 text-[13px] leading-5 text-ink-2 line-clamp-2`}>{program.description}</p>
+        {program.credit && <p className="mt-1.5 text-[12px] font-medium text-ink-3">{program.credit}</p>}
         {featured && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {program.tags.slice(0, 4).map((t) => (
