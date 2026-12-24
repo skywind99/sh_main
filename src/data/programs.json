@@ -214,6 +214,21 @@
     "updatedAt": "2026-12-17"
   },
   {
+    "id": "pumsa-game",
+    "name": "게임으로 배우는 품사",
+    "description": "중학교 국어 품사를 9개 관문 모험 게임으로 익힐 때",
+    "about": "예전 플래시로 만든 품사 학습 게임 두 편(1편: 1~5관문, 2편: 6~9관문)을 지금 브라우저에서 그대로 실행하는 복원판이에요.",
+    "note": "들어갈 때 비밀번호가 필요해요. 수업하는 선생님이 학생들에게 알려 주세요. 원본 그림·음성은 원작자의 저작물이라 수업용으로만 써요.",
+    "category": "class",
+    "url": "https://pumsa.vercel.app",
+    "icon": "GraduationCap",
+    "status": "active",
+    "favorite": false,
+    "tags": ["국어", "품사", "게임형 학습"],
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25"
+  },
+  {
     "id": "function-master",
     "name": "멈춘 도시 발전소",
     "description": "파이썬 함수를 고치며 멈춘 도시에 불을 켜는 수업용 학습 게임",
