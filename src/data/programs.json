@@ -214,6 +214,20 @@
     "updatedAt": "2026-12-17"
   },
   {
+    "id": "function-master",
+    "name": "멈춘 도시 발전소",
+    "description": "파이썬 함수를 고치며 멈춘 도시에 불을 켜는 수업용 학습 게임",
+    "note": "들어갈 때 비밀번호가 필요해요. 수업하는 선생님이 학생들에게 알려 주세요.",
+    "category": "class",
+    "url": "https://f-master-gilt.vercel.app",
+    "icon": "Zap",
+    "status": "developing",
+    "favorite": false,
+    "tags": ["파이썬", "함수", "게임형 학습"],
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24"
+  },
+  {
     "id": "career-world",
     "name": "진로월드",
     "description": "학생이 가상 공간에서 직업을 체험하며 진로를 탐색할 때",
