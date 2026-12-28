@@ -1,6 +1,6 @@
 import { AnimatePresence } from 'framer-motion'
 import { MessageSquarePlus, QrCode, SearchX } from 'lucide-react'
-import { useCallback, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Header } from './components/Header'
 import { ProgramDialog } from './components/ProgramDialog'
 import { ShareDialog } from './components/ShareDialog'
@@ -9,6 +9,7 @@ import { CATEGORIES, categoryById } from './data/categories'
 import programsJson from './data/programs.json'
 import { SITE } from './data/site'
 import { useFavorites, useRecent } from './lib/storage'
+import { track } from './lib/track'
 import type { Filter, Program } from './types'
 
 const PROGRAMS = programsJson as Program[]
@@ -37,6 +38,12 @@ export default function App() {
     return (id && byId.get(decodeURIComponent(id))) || null
   })
 
+  // 소개 창이 열릴 때마다 열람 기록
+  const selectedId = selected?.id
+  useEffect(() => {
+    if (selectedId) track(selectedId, 'open')
+  }, [selectedId])
+
   const select = (p: Program) => {
     setSelected(p)
     window.history.replaceState(null, '', `/${p.id}`)
@@ -53,6 +60,7 @@ export default function App() {
 
   const open = (p: Program) => {
     push(p.id)
+    track(p.id, 'launch')
     window.open(p.url, '_blank', 'noopener,noreferrer')
   }
 
@@ -183,7 +191,10 @@ export default function App() {
           </>
         )}
       </footer>
-      {selected && <ProgramDialog program={selected} onClose={closeDialog} onLaunch={() => push(selected.id)} />}
+      {selected && <ProgramDialog program={selected} onClose={closeDialog} onLaunch={() => {
+            push(selected.id)
+            track(selected.id, 'launch')
+          }} />}
       {shareOpen && <ShareDialog onClose={() => setShareOpen(false)} />}
     </div>
   )
